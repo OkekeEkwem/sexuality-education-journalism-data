@@ -13,7 +13,7 @@ This repository holds the replication materials for a corpus-based critical disc
 | `data/screening_log_499.csv` | All 499 candidate articles, with the inclusion decision for each. |
 | `data/comment_cleaning_log.csv` | The 15 Lusaka Times articles from which leftover reader comments were removed in the second cleaning pass, with word counts before and after. |
 | `data/SEJ_dataset_index.xlsx` | The three tables above in one workbook. |
-| `index.html` | The browsable page above (searchable exhibits and article index). |
+| `index.html` | The browsable page above (searchable exhibits and article index). It also works offline: download the repository, unzip it, and open `index.html` in a browser. |
 | `data_availability_statement.txt` | Suggested statement for the manuscript. |
 | `codebook/codebook.md` | Inclusion rules, regime and period definitions, dictionary measures, manual coding categories, and every variable. |
 | `scripts/01_dictionary_measures.py` | Article-level dictionary measures: panic elements, actor mentions and the strict voice rule. Python 3, standard library only. |

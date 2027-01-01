@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sexuality Education Journalism Dataset</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column for context, widening to a full-width register table; tabs switch between exhibits, the full index and the codebook. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --fg: #1b2127; --muted: #5b6672; --line: #dde2e7;
+  --accent: #125e73; --accent-soft: #e2eff3;
+  --panic: #a3352b; --panic-soft: #f8e6e3;
+  --contest: #2d5fa8; --contest-soft: #e5ecf8;
+  --contain: #8a5a12; --contain-soft: #f6ecda;
+  --neutral-soft: #eceff2;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171c; --surface: #1a2026; --fg: #e5e9ed; --muted: #9aa5b1; --line: #2c343c;
+  --accent: #6fc0d6; --accent-soft: #163640;
+  --panic: #f08d82; --panic-soft: #3a1f1c; --contest: #8fb3ee; --contest-soft: #1d2a40;
+  --contain: #e0b46a; --contain-soft: #352a17; --neutral-soft: #252c33; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12171c; --surface: #1a2026; --fg: #e5e9ed; --muted: #9aa5b1; --line: #2c343c;
+  --accent: #6fc0d6; --accent-soft: #163640;
+  --panic: #f08d82; --panic-soft: #3a1f1c; --contest: #8fb3ee; --contest-soft: #1d2a40;
+  --contain: #e0b46a; --contain-soft: #352a17; --neutral-soft: #252c33; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 14px; max-width: 760px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 600 clamp(30px, 5vw, 44px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 24px/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 15px/1.3 var(--body); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-variant-numeric: tabular-nums; }
+.facts div { display: grid; }
+.facts b { font: 600 22px/1.2 var(--display); }
+.facts span { font-size: 12px; color: var(--muted); }
+.notice { margin-top: 26px; border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 6px 6px 0; max-width: 760px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; margin: 34px 0 18px; border-bottom: 1px solid var(--line); }
+nav a { padding: 10px 14px; text-decoration: none; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav a[aria-current="page"] { color: var(--fg); border-color: var(--accent); }
+nav a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.bar input, .bar select { font: inherit; font-size: 14px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+.bar input { flex: 1 1 220px; min-width: 0; }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+button.copy { font: 500 13px var(--body); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button.copy:hover { background: var(--accent-soft); }
+.tablebox { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 13.5px; }
+th { text-align: left; font: 600 11.5px/1.3 var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.id { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.ex { font: 600 14px var(--display); color: var(--accent); white-space: nowrap; }
+.hl { max-width: 44ch; }
+.meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.links { display: flex; gap: 10px; white-space: nowrap; }
+.links a { color: var(--accent); }
+.links .none { color: var(--muted); font-size: 12.5px; }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: var(--neutral-soft); color: var(--muted); }
+.chip.panic { background: var(--panic-soft); color: var(--panic); }
+.chip.contest { background: var(--contest-soft); color: var(--contest); }
+.chip.contain { background: var(--contain-soft); color: var(--contain); }
+.chip.reg { background: transparent; border: 1px solid var(--line); color: var(--fg); font-weight: 500; }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.codebook { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.codebook section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 13.5px; }
+dt { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+dd { margin: 0; }
+.statement { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 12px; margin-top: 16px; }
+.loading { padding: 28px; color: var(--muted); }
+footer { margin-top: 40px; font-size: 12.5px; color: var(--muted); max-width: 760px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}.notice a{color:var(--accent)}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replication data · corpus-based critical discourse analysis</div>
+    <h1>Sexuality Education Journalism Dataset</h1>
+    <p class="lede">Index of 401 online news articles about sexuality education, published 2010–2026 in seven African states that criminalize same-sex intimacy, with the 30 exhibits quoted in the findings and every manual code.</p>
+  </header>
+  <div class="facts">
+    <div><b>401</b><span>articles included (of 499 screened)</span></div>
+    <div><b>22</b><span>outlets</span></div>
+    <div><b>7</b><span>states: 3 intensified, 4 retained laws</span></div>
+    <div><b>30</b><span>exhibits (E1–E30)</span></div>
+    <div><b>40</b><span>panic-constructing articles</span></div>
+  </div>
+  <p class="notice">Download: <a href="data/exhibits_index_30.csv">exhibits (CSV)</a> · <a href="data/article_index_401.csv">full index (CSV)</a> · <a href="data/screening_log_499.csv">screening log (CSV)</a> · <a href="data/SEJ_dataset_index.xlsx">all tables (XLSX)</a> · <a href="https://github.com/OkekeEkwem/sexuality-education-journalism-data">code and codebook on GitHub</a>.<br>Full article texts are copyrighted by their publishers and are not redistributed. Each row links to the original URL and, where the Internet Archive could capture it, to an archived copy. The cleaned full-text corpus is available from the author for non-commercial research.</p>
+
+  <nav aria-label="Dataset views">
+    <a href="#exhibits" data-view="exhibits">Exhibits (30)</a>
+    <a href="#articles" data-view="articles">All articles (401)</a>
+    <a href="#codebook" data-view="codebook">Codebook</a>
+  </nav>
+
+  <section id="v-exhibits">
+    <div class="bar">
+      <input id="ex-q" type="search" placeholder="Search headline, outlet or ID" aria-label="Search exhibits">
+      <span class="count" id="ex-count"></span>
+      <button class="copy" data-file="data/exhibits_index_30.csv">Copy exhibits CSV</button>
+    </div>
+    <div class="tablebox"><table>
+      <thead><tr><th>No.</th><th>ID</th><th>Headline</th><th>Outlet · date</th><th>Country</th><th>Cited in</th><th>Group</th><th>Source</th></tr></thead>
+      <tbody id="ex-body"><tr><td colspan="8" class="loading">Loading exhibits…</td></tr></tbody>
+    </table></div>
+    <p class="note">Exhibits are numbered in order of first citation in the findings. “Archived” opens the Internet Archive copy.</p>
+  </section>
+
+  <section id="v-articles" hidden>
+    <div class="bar">
+      <input id="ar-q" type="search" placeholder="Search headline, outlet or ID" aria-label="Search articles">
+      <select id="ar-country" aria-label="Filter by country"><option value="">All countries</option></select>
+      <select id="ar-group" aria-label="Filter by analytic group"><option value="">All groups</option></select>
+      <span class="count" id="ar-count"></span>
+      <button class="copy" data-file="data/article_index_401.csv">Copy full index CSV</button>
+      <button class="copy" data-file="data/screening_log_499.csv">Copy screening log CSV</button>
+    </div>
+    <div class="tablebox"><table>
+      <thead><tr><th>ID</th><th>Headline</th><th>Outlet · date</th><th>Country</th><th>Group</th><th>Codes</th><th>Source</th></tr></thead>
+      <tbody id="ar-body"><tr><td colspan="7" class="loading">Loading articles…</td></tr></tbody>
+    </table></div>
+    <p class="note">Codes: RQ1a panic code for flagged articles; RQ1b roles for panic-constructing articles; RQ4 stance, roles and justification for everyday articles. See the Codebook tab.</p>
+  </section>
+
+  <section id="v-codebook" hidden>
+    <div class="codebook">
+      <section>
+        <h3>Corpus</h3>
+        <p>Included when sexuality education appears in the headline or at least twice in the body, with at least 150 words of freely retrievable text. Boilerplate was removed, and reader comments were removed by hand from 28 Lusaka Times articles.</p>
+        <dl>
+          <dt>Intensified</dt><dd>Nigeria, Ghana, Uganda (n = 313)</dd>
+          <dt>Retained</dt><dd>Kenya, Zambia, Malawi, Zimbabwe (n = 88)</dd>
+          <dt>Periods</dt><dd>2010–2013, 2014–2020, 2021–2026</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>RQ1a · Panic construction</h3>
+        <p>Dictionary flag: a folk devil plus at least two of threat, moral entrepreneur and call for control. All 60 flagged articles were read.</p>
+        <dl>
+          <dt>Constructs</dt><dd>40 articles build sexuality education as a threat</dd>
+          <dt>Contests</dt><dd>8 challenge the panic's claims</dd>
+          <dt>Contains</dt><dd>5 relay the state defusing the panic</dd>
+          <dt>Incidental</dt><dd>7 use the vocabulary about another topic</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Journalistic roles (after Mellado et al., 2017)</h3>
+        <dl>
+          <dt>D</dt><dd>Disseminator (disseminator-amplifier)</dd>
+          <dt>W</dt><dd>Watchdog, including the heteronationalistic watchdog</dd>
+          <dt>I</dt><dd>Interventionist</dd>
+          <dt>L</dt><dd>Loyal-facilitator</dd>
+          <dt>S</dt><dd>Service</dd>
+          <dt>C</dt><dd>Civic</dd>
+          <dt>E</dt><dd>Infotainment</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>RQ4 · Everyday articles (n = 331)</h3>
+        <dl>
+          <dt>Supportive</dt><dd>Endorses school-based or comprehensive sexuality education</dd>
+          <dt>Custodial</dt><dd>Endorses it only via parents, religious bodies or abstinence</dd>
+          <dt>Mixed</dt><dd>Reports without taking a side</dd>
+          <dt>Opposed</dt><dd>Opposes it without meeting the panic rule</dd>
+        </dl>
+        <p>Primary justification: protection from risk; knowledge, rights or wellbeing; or morality and values. Ten off-topic articles are excluded.</p>
+      </section>
+    </div>
+    <div class="statement">
+      <h3>Data availability statement</h3>
+      <p id="das">The article index (identifiers, outlets, dates, headlines, and original and archived URLs), screening log, codebook, manual coding data, and analysis scripts are openly available at https://github.com/OkekeEkwem/sexuality-education-journalism-data. Because the news articles are copyrighted by their publishers, full texts are not redistributed; they can be retrieved from the archived URLs or requested from the author for non-commercial research.</p>
+      <div><button class="copy" data-text="das">Copy statement</button></div>
+    </div>
+  </section>
+
+  <footer>Identifiers: SEJ### Nigeria; SEJ-GH Ghana; SEJ-KE Kenya; SEJ-ZM Zambia (all Lusaka Times); SEJ-UG Uganda; SEJ-MW Malawi; SEJ-ZW Zimbabwe. Data released under CC BY 4.0.</footer>
+</div>
+
+<script>
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const h = rows.shift();
+  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(h.map((k, i) => [k, r[i] || ''])));
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtDate = d => { if (!d) return 'n.d.'; const t = new Date(d + 'T00:00:00'); return isNaN(t) ? d : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+function groupChip(r) {
+  const g = r.rq1a_code || r.analytic_group;
+  const cls = /Constructs|Panic-constructing/.test(g) ? 'panic' : /Contests/.test(g) ? 'contest' : /containment/.test(g) ? 'contain' : '';
+  const label = g === 'Constructs panic' ? 'Constructs panic' : g === 'Everyday (RQ4)' ? 'Everyday' : g === 'Off-topic (excluded from RQ4)' ? 'Off-topic' : g;
+  return `<span class="chip ${cls}">${esc(label)}</span>`;
+}
+function links(r) {
+  const a = r.archived_url ? `<a href="${esc(r.archived_url)}" target="_blank" rel="noopener">Archived</a>` : '<span class="none">No archive</span>';
+  return `<span class="links"><a href="${esc(r.url)}" target="_blank" rel="noopener">Original</a>${a}</span>`;
+}
+function codes(r) {
+  const out = [];
+  if (r.rq1b_roles) out.push('Roles: ' + r.rq1b_roles);
+  if (r.rq4_stance) out.push(r.rq4_stance + (r.rq4_roles ? ' · ' + r.rq4_roles : '') + (r.rq4_justification ? ' · ' + r.rq4_justification : ''));
+  if (r.rq1a_note) out.push(r.rq1a_note);
+  return `<span class="meta" style="white-space:normal">${esc(out.join(' — '))}</span>`;
+}
+const match = (r, q) => !q || [r.article_id, r.headline, r.outlet, r.exhibit].join(' ').toLowerCase().includes(q);
+let EX = [], AR = [];
+function renderEx() {
+  const q = document.getElementById('ex-q').value.trim().toLowerCase();
+  const rows = EX.filter(r => match(r, q));
+  document.getElementById('ex-count').textContent = `${rows.length} of ${EX.length}`;
+  document.getElementById('ex-body').innerHTML = rows.map(r => `<tr>
+    <td class="ex">${esc(r.exhibit)}</td><td class="id">${esc(r.article_id)}</td><td class="hl">${esc(r.headline)}</td>
+    <td class="meta">${esc(r.outlet)}<br>${fmtDate(r.date)}</td>
+    <td>${esc(r.country)}<br><span class="chip reg">${esc(r.legal_regime)}</span></td>
+    <td class="meta" style="white-space:normal">${esc(r.cited_in)}</td><td>${groupChip(r)}</td><td>${links(r)}</td></tr>`).join('') || '<tr><td colspan="8" class="loading">No exhibits match this search.</td></tr>';
+}
+function renderAr() {
+  const q = document.getElementById('ar-q').value.trim().toLowerCase();
+  const c = document.getElementById('ar-country').value, g = document.getElementById('ar-group').value;
+  const rows = AR.filter(r => match(r, q) && (!c || r.country === c) && (!g || (r.rq1a_code || r.analytic_group) === g));
+  document.getElementById('ar-count').textContent = `${rows.length} of ${AR.length}`;
+  document.getElementById('ar-body').innerHTML = rows.map(r => `<tr>
+    <td class="id">${esc(r.article_id)}${r.exhibit ? `<br><span class="ex">${esc(r.exhibit)}</span>` : ''}</td><td class="hl">${esc(r.headline)}</td>
+    <td class="meta">${esc(r.outlet)}<br>${fmtDate(r.date)}</td>
+    <td>${esc(r.country)}<br><span class="chip reg">${esc(r.legal_regime)}</span></td>
+    <td>${groupChip(r)}</td><td>${codes(r)}</td><td>${links(r)}</td></tr>`).join('') || '<tr><td colspan="7" class="loading">No articles match these filters.</td></tr>';
+}
+async function load() {
+  try {
+    const [e, a] = await Promise.all(['data/exhibits_index_30.csv', 'data/article_index_401.csv'].map(u => fetch(u).then(r => r.text())));
+    EX = parseCSV(e); AR = parseCSV(a);
+    const uniq = k => [...new Set(AR.map(k))].filter(Boolean).sort();
+    uniq(r => r.country).forEach(v => document.getElementById('ar-country').add(new Option(v, v)));
+    uniq(r => r.rq1a_code || r.analytic_group).forEach(v => document.getElementById('ar-group').add(new Option(v, v)));
+    renderEx(); renderAr();
+  } catch (err) {
+    document.getElementById('ex-body').innerHTML = '<tr><td colspan="8" class="loading">The dataset could not be loaded. Reload the page to try again.</td></tr>';
+  }
+}
+['ex-q'].forEach(id => document.getElementById(id).addEventListener('input', renderEx));
+['ar-q', 'ar-country', 'ar-group'].forEach(id => document.getElementById(id).addEventListener('input', renderAr));
+document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', async () => {
+  const old = b.textContent;
+  try {
+    const text = b.dataset.file ? await fetch(b.dataset.file).then(r => r.text()) : document.getElementById(b.dataset.text).textContent;
+    await navigator.clipboard.writeText(text); b.textContent = 'Copied';
+  } catch (e) {
+    if (b.dataset.text) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.text)); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected, press copy'; }
+    else b.textContent = 'Copy not available here';
+  }
+  setTimeout(() => b.textContent = old, 1800);
+}));
+const VIEWS = ['exhibits', 'articles', 'codebook'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'exhibits';
+  VIEWS.forEach(x => { document.getElementById('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.view === v) || a.dataset.view === v && a.setAttribute('aria-current', 'page'));
+  document.querySelectorAll('nav a').forEach(a => { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+window.addEventListener('hashchange', route); route(); load();
+</script>
+
+</body>
+</html>

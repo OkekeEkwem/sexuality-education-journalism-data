@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Sexuality Education Journalism Dataset: Article index, codes, and analysis scripts for 401 news articles from seven African states (2010-2026)"
+type: dataset
+authors:
+  - family-names: Okeke
+    given-names: Dennis Ekwemnachukwu
+    affiliation: "Department of Journalism, University of Colorado Boulder"
+version: 1.0.0
+date-released: 2027-01-01
+license: CC-BY-4.0
+repository-code: "https://github.com/OkekeEkwem/sexuality-education-journalism-data"
+url: "https://okekeekwem.github.io/sexuality-education-journalism-data/"
+keywords: [sexuality education, journalism, journalistic role performance, moral panic, corpus-based critical discourse analysis, Africa]

@@ -1,9 +1,10 @@
 DATA AVAILABILITY STATEMENT (for the manuscript)
 
 Long version:
-The article index (identifiers, outlets, dates, headlines, and original and archived URLs), screening log, codebook, manual coding data, and analysis scripts and outputs are openly available at [Zenodo DOI] (https://github.com/OkekeEkwem/sexuality-education-journalism-data). Because the news articles are copyrighted by their publishers, full texts are not redistributed; they can be retrieved from the archived URLs or requested from the author for non-commercial research.
+The article index (identifiers, outlets, dates, headlines, and original and archived URLs), screening log, codebook, manual coding data, and analysis scripts and outputs are openly available at https://github.com/OkekeEkwem/sexuality-education-journalism-data. Because the news articles are copyrighted by their publishers, full texts are not redistributed; they can be retrieved from the archived URLs or requested from the author for non-commercial research.
 
 Short version (for journals with word limits):
-The article index, coding data, codebook, and analysis scripts are openly available at [DOI]. Full texts are copyrighted and can be retrieved from the archived URLs provided or requested from the author.
+The article index, coding data, codebook, and analysis scripts are openly available at https://github.com/OkekeEkwem/sexuality-education-journalism-data. Full texts are copyrighted and can be retrieved from the archived URLs provided or requested from the author.
 
-During double-blind review, replace [DOI] with an anonymized view-only OSF link. On OSF, use Settings > View-only links > Create, and tick "Anonymize".
+During double-blind review, replace the GitHub link with an anonymized mirror of the repository
+(anonymous.4open.science: paste the repository URL and list "Okeke" and "OkekeEkwem" as terms to hide).

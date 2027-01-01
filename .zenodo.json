@@ -1,8 +1,0 @@
-{
-  "title": "Sexuality Education Journalism Dataset: Article index, codes, and analysis scripts for 401 news articles from seven African states (2010-2026)",
-  "upload_type": "dataset",
-  "description": "Replication materials for a corpus-based critical discourse analysis of 401 online news articles about sexuality education published 2010-2026 in Nigeria, Ghana, Uganda, Kenya, Zambia, Malawi and Zimbabwe. Includes an article index with original and Internet Archive URLs, the 30 exhibits quoted in the findings, a screening log, manual codes (panic construction, journalistic roles, stance, justification), a codebook, and Python and R analysis scripts with their outputs. Full article texts are copyrighted by their publishers and are not redistributed.",
-  "creators": [{"name": "Okeke, Dennis Ekwemnachukwu", "affiliation": "University of Colorado Boulder"}],
-  "license": "cc-by-4.0",
-  "keywords": ["sexuality education", "journalism", "journalistic role performance", "moral panic", "corpus-based critical discourse analysis", "Africa"]
-}
